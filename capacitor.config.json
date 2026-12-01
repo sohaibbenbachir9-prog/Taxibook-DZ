@@ -1,0 +1,6 @@
+{
+  "appId": "dz.taxibook.app",
+  "appName": "TaxiBook DZ",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

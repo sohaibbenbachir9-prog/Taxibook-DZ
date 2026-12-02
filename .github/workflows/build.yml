@@ -13,8 +13,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
-      - run: mkdir -p www && cp index.html config.js www/ && cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
+      - run: mkdir -p www && cp index.html config.js www/
       - run: npx cap add android
+      - run: npx @capacitor/assets generate --android --iconBackgroundColor '#152a6b' --iconBackgroundColorDark '#152a6b' --splashBackgroundColor '#152a6b' --splashBackgroundColorDark '#152a6b' || true
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
